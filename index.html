@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Sistema de Mercearia - Login</title>
+  </head>
+  <body>
+    <!-- Tela de Login -->
+    <div id="loginScreen" class="login-screen">
+      <div class="login-container">
+        <h1 class="login-title">Login</h1>
+        <p class="login-subtitle">Sistema de Gerenciamento</p>
+
+        <div id="loginMessage"></div>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="email" class="form-label">Email</label>
+            <input
+              type="email"
+              id="email"
+              class="form-input"
+              placeholder="seu@email.com"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="password" class="form-label">Senha</label>
+            <input
+              type="password"
+              id="password"
+              class="form-input"
+              placeholder="••••••••••"
+              required
+            />
+          </div>
+
+          <button type="submit" class="login-button">Entrar no Sistema</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboardScreen" class="dashboard-screen">
+      <div class="container">
+        <header class="header">
+          <div>
+            <div class="header-title">Sistema de Mercearia</div>
+            <div class="header-subtitle">Gerenciamento de Produtos</div>
+          </div>
+          <div class="user-info">
+            <div class="user-avatar" id="userAvatar">A</div>
+            <div>
+              <div id="userName" style="font-weight: 600"></div>
+              <div id="userRole" style="font-size: 14px; color: #666"></div>
+            </div>
+            <button class="logout-btn" onclick="logout()">Sair</button>
+          </div>
+        </header>
+
+        <div class="stats">
+          <div class="stat-card">
+            <div class="stat-number" id="totalProducts">0</div>
+            <div class="stat-label">Total de Produtos</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="totalValue">R$ 0,00</div>
+            <div class="stat-label">Valor Total do Estoque</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="lowStock">0</div>
+            <div class="stat-label">Produtos com Estoque Baixo</div>
+          </div>
+        </div>
+
+        <div class="content">
+          <div class="form-section">
+            <h2 class="section-title">
+              <div class="section-icon">+</div>
+              Cadastrar Produto
+            </h2>
+
+            <div id="productMessage"></div>
+
+            <form id="productForm">
+              <div class="form-group">
+                <label for="productName">Nome do Produto</label>
+                <input type="text" id="productName" required />
+              </div>
+
+              <div class="form-group">
+                <label for="productCategory">Categoria</label>
+                <select id="productCategory" required>
+                  <option value="">Selecione...</option>
+                  <option value="hortifruti">Hortifruti</option>
+                  <option value="padaria">Padaria</option>
+                  <option value="limpeza">Limpeza</option>
+                  <option value="bebidas">Bebidas</option>
+                  <option value="carnes">Carnes</option>
+                  <option value="laticínios">Laticínios</option>
+                  <option value="conservas">Conservas</option>
+                  <option value="higiene">Higiene</option>
+                  <option value="outros">Outros</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="productPrice">Preço (R$)</label>
+                <input
+                  type="number"
+                  id="productPrice"
+                  step="0.01"
+                  min="0"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="productStock">Quantidade em Estoque</label>
+                <input type="number" id="productStock" min="0" required />
+              </div>
+
+              <div class="form-group">
+                <label for="productBarcode">Código de Barras (opcional)</label>
+                <input type="text" id="productBarcode" />
+              </div>
+
+              <button type="submit" class="btn">
+                <span id="submitButtonText">Cadastrar Produto</span>
+              </button>
+              <button
+                type="button"
+                class="btn btn-secondary"
+                onclick="clearForm()"
+              >
+                Limpar
+              </button>
+            </form>
+          </div>
+
+          <div class="list-section">
+            <h2 class="section-title">
+              <div class="section-icon"></div>
+              Lista de Produtos
+            </h2>
+
+            <div class="search-box">
+              <input
+                type="text"
+                id="searchProducts"
+                placeholder="Buscar por nome, categoria ou código de barras..."
+              />
+              <button
+                type="button"
+                class="clear-search"
+                id="clearSearch"
+                title="Limpar busca"
+              >
+                ×
+              </button>
+            </div>
+
+            <div class="search-filters">
+              <select id="filterCategory" class="filter-select">
+                <option value="">Todas as categorias</option>
+                <option value="hortifruti">Hortifruti</option>
+                <option value="padaria">Padaria</option>
+                <option value="limpeza">Limpeza</option>
+                <option value="bebidas">Bebidas</option>
+                <option value="carnes">Carnes</option>
+                <option value="laticínios">Laticínios</option>
+                <option value="conservas">Conservas</option>
+                <option value="higiene">Higiene</option>
+                <option value="outros">Outros</option>
+              </select>
+
+              <select id="filterStock" class="filter-select">
+                <option value="">Todos os estoques</option>
+                <option value="low">Estoque baixo (≤5)</option>
+                <option value="medium">Estoque médio (6-20)</option>
+                <option value="high">Estoque alto (>20)</option>
+              </select>
+
+              <select id="sortBy" class="filter-select">
+                <option value="name">Ordenar por nome</option>
+                <option value="category">Ordenar por categoria</option>
+                <option value="price">Ordenar por preço</option>
+                <option value="stock">Ordenar por estoque</option>
+                <option value="date">Ordenar por data</option>
+              </select>
+            </div>
+
+            <div class="search-results-info" id="searchResultsInfo"></div>
+
+            <div class="product-list" id="productList">
+              <div style="text-align: center; color: #999; padding: 40px">
+                Nenhum produto cadastrado ainda.<br />
+                Adicione seu primeiro produto!
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
